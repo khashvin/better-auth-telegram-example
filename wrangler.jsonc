@@ -1,13 +1,19 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  "account_id": "<acc_id>",
   "name": "better-auth-telegram-example",
   "compatibility_date": "2025-09-02",
   "compatibility_flags": ["nodejs_compat"],
   "main": "@tanstack/react-start/server-entry",
+  "assets": {
+    "directory": "./dist/client",
+  },
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "better-auth-telegram-db"
+      "database_name": "better-auth-telegram-db",
+      "database_id": "<db_id>",
+      "migrations_dir": "./src/db/migrations",
     }
   ]
 }

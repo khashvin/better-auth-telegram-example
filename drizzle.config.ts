@@ -4,10 +4,10 @@ import { defineConfig } from 'drizzle-kit'
 config({ path: ['.env.local', '.env'] })
 
 export default defineConfig({
-  out: './drizzle',
-  schema: './src/db/schema.ts',
   dialect: 'sqlite',
+  out: './src/db/migrations',
+  schema: './src/db/schema/index.ts',
   dbCredentials: {
-    url: process.env.DATABASE_URL,
+    url: process.env.CLOUDFLARE_LOCAL_D1_PATH as string,
   },
-})
+});

@@ -1,14 +1,18 @@
+import { env } from 'cloudflare:workers';
+import { drizzleAdapter } from '@better-auth/drizzle-adapter';
 import { betterAuth } from 'better-auth'
 import { tanstackStartCookies } from 'better-auth/tanstack-start'
+import { db } from '#/db';
 
 export const auth = betterAuth({
-  emailAndPassword: {
-    enabled: true,
-  },
+  baseURL: env.VITE_BASE_URL || 'http://localhost:3000',
+  database: drizzleAdapter(db, {
+    provider: 'sqlite',
+  }),
   socialProviders: {
     telegram: {
-      clientId: process.env.TELEGRAM_CLIENT_ID as string,
-      clientSecret: process.env.TELEGRAM_CLIENT_SECRET as string,
+      clientId: env.TELEGRAM_CLIENT_ID,
+      clientSecret: env.TELEGRAM_CLIENT_SECRET,
     },
   },
   plugins: [tanstackStartCookies()],
